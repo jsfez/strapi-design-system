@@ -15,7 +15,7 @@ export interface CommonTheme {
     notification: 700;
     tooltip: 1000;
   };
-  spaces: ['0px', '4px', '8px', '12px', '16px', '20px', '24px', '32px', '40px', '48px', '56px', '64px'];
+  spaces: ['0px', '8px', '12px', '16px', '20px', '24px', '32px', '40px', '48px', '56px', '64px', '72px'];
   breakpoints: {
     initial: Breakpoint;
     small: Breakpoint;
@@ -48,7 +48,7 @@ export const commonTheme: CommonTheme = {
     notification: 700,
     tooltip: 1000,
   },
-  spaces: ['0px', '4px', '8px', '12px', '16px', '20px', '24px', '32px', '40px', '48px', '56px', '64px'],
+  spaces: ['0px', '8px', '12px', '16px', '20px', '24px', '32px', '40px', '48px', '56px', '64px', '72px'],
   borderRadius: '4px',
   breakpoints: {
     initial: '@media(min-width: 0px)',
