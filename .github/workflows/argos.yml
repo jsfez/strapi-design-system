@@ -1,0 +1,50 @@
+name: 'Argos'
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request: {}
+
+  workflow_dispatch: {}
+
+jobs:
+  argos:
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Argos authenticates through GitHub's OIDC provider, so the workflow needs
+      # no ARGOS_TOKEN secret. Nothing else here needs write access.
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
+
+      - name: 'Restore cache'
+        uses: actions/cache@v4
+        with:
+          path: '**/node_modules'
+          key: ${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
+
+      - name: Install deps
+        run: yarn install
+
+      - name: Build
+        run: yarn build
+
+      - name: Install Playwright browser
+        run: yarn playwright install --with-deps chromium
+
+      - name: Take screenshots
+        run: yarn test:argos

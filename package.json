@@ -19,6 +19,7 @@
     "prepare": "husky install",
     "test:unit": "turbo run test:unit",
     "test:ts": "turbo run test:ts",
+    "test:argos": "playwright test --config argos/playwright.config.ts",
     "prerelease:enter": "changeset pre enter",
     "prerelease:exit": "changeset pre exit",
     "release:add": "changeset add",
@@ -27,11 +28,13 @@
     "watch": "turbo run watch"
   },
   "devDependencies": {
+    "@argos-ci/playwright": "7.3.6",
     "@changesets/changelog-github": "0.5.0",
     "@changesets/cli": "2.27.5",
     "@commitlint/cli": "19.3.0",
     "@commitlint/config-conventional": "19.2.2",
     "@juggle/resize-observer": "3.4.0",
+    "@playwright/test": "1.61.1",
     "@storybook/addon-a11y": "9.1.19",
     "@strapi/eslint-config": "0.2.0",
     "@swc/core": "1.5.27",

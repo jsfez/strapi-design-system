@@ -105,6 +105,8 @@ package-lock.json
 
 dist
 storybook-static
+screenshots
+test-results
 **/packages/icons/src/**/*
 !**/packages/icons/src/index.ts
 !**/packages/icons/src/symbols-index.ts
