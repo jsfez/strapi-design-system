@@ -61,7 +61,6 @@ const Button = forwardRef(
         $variant={variant}
         tag="button"
         onClick={handleClick}
-        hasRadius
         gap={2}
         inline
         alignItems="center"
@@ -133,6 +132,7 @@ const ButtonWrapper = styled<FlexComponent<'button'>>(Flex)<ButtonWrapperProps>`
 
     return styles.join('\n');
   }}
+  border-radius: 9999px;
   text-decoration: none;
   ${getVariantStyle}
 
